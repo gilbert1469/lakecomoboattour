@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 import { siteSEO } from "@/data/seo";
-import { tours } from "@/data/tours";
+import { getAllTours } from "@/data/tours";
 import { experiences } from "@/data/experiences";
 import { getAllBlogPosts } from "@/lib/contentful";
 import { ACTIVITY_CATEGORIES } from "./experiences/water-sports/activities";
@@ -44,8 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }));
 
-  const tourRoutes: MetadataRoute.Sitemap = tours.map((t) => ({
-    url: `${base}/taxi-boat-lake-como#${t.slug}`,
+  const tourRoutes: MetadataRoute.Sitemap = getAllTours().map((t) => ({
+    url: `${base}/taxi-boat-lake-como/${t.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
